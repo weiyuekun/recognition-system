@@ -1,0 +1,30 @@
+# ---- 构建产物 ----
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---- IDEA ----
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ---- Eclipse ----
+.settings/
+.project
+.classpath
+.factorypath
+
+# ---- VS Code ----
+.vscode/
+
+# ---- 日志与临时文件 ----
+logs/
+*.log
+*.tmp
+*.bak
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+desktop.ini
