@@ -8,31 +8,44 @@
 </head>
 <body>
 <div class="page">
+    <div class="topbar">
+        <div class="topbar-title">学生识别度考核管理系统</div>
+        <div class="topbar-user">
+            <span th:text="${user.userName}">某某</span>
+            <span class="role-tag" th:text="${user.roleName}">角色</span>
+            <span class="dept" th:if="${user.deptName != null}" th:text="${user.deptName}"></span>
+            <a th:href="@{/logout}" class="logout">退出</a>
+        </div>
+    </div>
+
     <div class="card">
-        <div class="badge">软件架构技术 · 课程设计</div>
-        <h1>学生识别度考核管理系统</h1>
-        <p class="sub">梧州学院 · 电子信息与人工智能学院</p>
+        <div class="badge">当前版本 v0.2.0</div>
+        <h1 th:text="'欢迎，' + ${user.userName}">欢迎</h1>
+        <p class="sub">
+            账号 <span th:text="${user.account}"></span> ·
+            角色 <span th:text="${user.roleName}"></span>
+        </p>
 
         <div class="status">
-            当前为 <strong>v0.1.0 框架版</strong>：Spring MVC 容器、Thymeleaf 视图解析、MyBatis 持久层与分层包结构已就绪，业务功能将在后续版本加入。
+            本版本已完成<strong>用户登录、会话保持与登录拦截</strong>：未登录访问任何页面都会跳回登录页，
+            系统管理员与辅导员用同一套界面登录，角色保存在会话中，供后续模块做权限判断。
         </div>
 
         <div class="stack">
             <div><span>运行框架：</span>Spring Framework 6.2.19</div>
             <div><span>持久层：</span>MyBatis 3.3.0</div>
             <div><span>视图层：</span>Thymeleaf 3.1</div>
-            <div><span>数据库：</span>MySQL 8.0</div>
+            <div><span>数据库：</span>MySQL 8.0（recognition_db）</div>
             <div><span>Web 容器：</span>Tomcat 10.1（Jakarta Servlet 6.0）</div>
-            <div><span>构建工具：</span>Maven + IDEA</div>
         </div>
 
         <div class="plan">
-            <div class="plan-title">后续版本要做的功能</div>
-            <div class="plan-list">部门管理 · 辅导员管理 · 学生库管理 · 考核范围与任务 · 在线答题 · 成绩管理 · 数据统计</div>
+            <div class="plan-title">按试卷需求，剩余模块</div>
+            <div class="plan-list">部门管理 · 辅导员管理 · 学生库管理 · 考核范围与任务 · 在线考核 · 成绩管理 · 数据统计</div>
         </div>
 
         <div class="foot">
-            能打开本页，说明 DispatcherServlet、视图解析器与项目结构均正常，可以把这一版提交到 GitHub 了。
+            登录链路已打通：表单提交 → UserService 校验 → Mapper 查询 sys_user → 会话写入 → 拦截器放行。
         </div>
     </div>
 </div>

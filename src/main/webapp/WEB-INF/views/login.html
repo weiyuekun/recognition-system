@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录 - 学生识别度考核管理系统</title>
+    <link rel="stylesheet" th:href="@{/static/css/app.css}">
+</head>
+<body>
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="login-badge">软件架构技术 · 课程设计</div>
+            <h1>学生识别度考核管理系统</h1>
+            <p>梧州学院 · 电子信息与人工智能学院</p>
+        </div>
+
+        <div class="login-error" th:if="${error != null}" th:text="${error}"></div>
+
+        <form th:action="@{/login}" method="post" class="login-form">
+            <label for="account">账号</label>
+            <input type="text" id="account" name="account" th:value="${account}"
+                   placeholder="管理员 admin，辅导员填工号" autocomplete="username">
+
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password"
+                   placeholder="请输入密码" autocomplete="current-password">
+
+            <button type="submit">登 录</button>
+        </form>
+
+        <div class="login-tip">
+            测试账号：<code>admin / 123456</code>（系统管理员）、
+            <code>T2023001 / 123456</code>（辅导员）
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gxuwz.recognition.mapper.UserMapper">
+
+    <resultMap id="userMap" type="com.gxuwz.recognition.entity.User">
+        <id column="user_id" property="userId"/>
+        <result column="account" property="account"/>
+        <result column="user_name" property="userName"/>
+        <result column="password" property="password"/>
+        <result column="role" property="role"/>
+        <result column="dept_id" property="deptId"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="phone" property="phone"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <sql id="userColumns">
+        u.user_id, u.account, u.user_name, u.password, u.role,
+        u.dept_id, d.dept_name, u.phone, u.status
+    </sql>
+
+    <select id="selectByAccount" resultMap="userMap">
+        SELECT
+        <include refid="userColumns"/>
+        FROM sys_user u
+        LEFT JOIN sys_department d ON d.dept_id = u.dept_id
+        WHERE u.account = #{account}
+    </select>
+
+</mapper>

@@ -23,9 +23,8 @@
     </environments>
 
     <mappers>
-        <!-- 后续版本在此逐个注册 Mapper XML，例如：
         <mapper resource="mapper/UserMapper.xml"/>
-        -->
+        <!-- 后续版本在此继续注册，例如 DepartmentMapper.xml、StudentMapper.xml -->
     </mappers>
 
 </configuration>

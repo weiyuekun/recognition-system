@@ -6,7 +6,7 @@
 
     <groupId>com.gxuwz</groupId>
     <artifactId>recognition</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <packaging>war</packaging>
     <name>recognition</name>
     <description>学生识别度考核管理系统 </description>
@@ -132,4 +132,5 @@
         </plugins>
     </build>
 </project>
+
 
